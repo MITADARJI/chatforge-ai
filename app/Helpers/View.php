@@ -89,6 +89,7 @@ final class View
     {
         if ($value !== null) {
             $_SESSION['_flash'][$key] = $value;
+            self::pushNotification($key, $value);
             return null;
         }
 
@@ -99,5 +100,76 @@ final class View
         }
 
         return null;
+    }
+
+    public static function pushNotification(string $key, string $message, ?string $title = null): void
+    {
+        if (session_status() !== PHP_SESSION_ACTIVE) {
+            return;
+        }
+
+        $lower = strtolower($message);
+        $type = $key;
+        if ($key === 'success' && preg_match('/\b(delet|remov)/i', $lower) === 1) {
+            $type = 'delete';
+        } elseif (!in_array($type, ['success', 'delete', 'warning', 'error', 'info'], true)) {
+            $type = 'info';
+        }
+
+        if ($title === null) {
+            $title = match ($type) {
+                'delete' => 'Deleted Successfully',
+                'error' => 'Action Failed',
+                'warning' => 'Status Updated',
+                'info' => 'Activity Update',
+                default => 'Saved Successfully',
+            };
+        }
+
+        $list = is_array($_SESSION['_notifications'] ?? null) ? $_SESSION['_notifications'] : [];
+        array_unshift($list, [
+            'id' => 'ntf_' . bin2hex(random_bytes(6)),
+            'title' => $title,
+            'message' => $message,
+            'type' => $type,
+            'time' => date('H:i:s'),
+            'read' => false,
+        ]);
+        $_SESSION['_notifications'] = array_slice($list, 0, 25);
+    }
+
+    /**
+     * @return array<int, array<string, mixed>>
+     */
+    public static function notifications(): array
+    {
+        return is_array($_SESSION['_notifications'] ?? null) ? $_SESSION['_notifications'] : [];
+    }
+
+    public static function unreadNotificationCount(): int
+    {
+        $count = 0;
+        foreach (self::notifications() as $item) {
+            if (empty($item['read'])) {
+                $count++;
+            }
+        }
+        return $count;
+    }
+
+    public static function markAllNotificationsRead(): void
+    {
+        if (!is_array($_SESSION['_notifications'] ?? null)) {
+            return;
+        }
+        foreach ($_SESSION['_notifications'] as &$item) {
+            $item['read'] = true;
+        }
+        unset($item);
+    }
+
+    public static function clearNotifications(): void
+    {
+        $_SESSION['_notifications'] = [];
     }
 }

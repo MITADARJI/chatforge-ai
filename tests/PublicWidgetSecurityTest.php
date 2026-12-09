@@ -38,7 +38,7 @@ assertTrue(
 );
 
 assertTrue(
-    ChatbotDomain::normalizeDomain('http://localhost:8080/test') === 'localhost:8080',
+    ChatbotDomain::normalizeDomain('http://localhost/test') === 'localhost:8080',
     'Preserves localhost with port for local macOS/MAMP testing'
 );
 

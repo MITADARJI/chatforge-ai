@@ -61,6 +61,31 @@ return static function (string $method, string $path, array $appConfig): void {
     if ($normalizedPath === '/login' && $method === 'POST') { $auth->login(); return; }
     if ($normalizedPath === '/logout' && $method === 'POST') { $auth->logout(); return; }
 
+    // Real-time Header Notifications (Authenticated + CSRF protected)
+    if (($normalizedPath === '/notifications/mark-read' || $normalizedPath === '/notifications/clear') && $method === 'POST') {
+        if (empty($_SESSION['user_id'])) {
+            http_response_code(401);
+            header('Content-Type: application/json; charset=utf-8');
+            echo json_encode(['ok' => false, 'error' => 'Unauthorized']);
+            return;
+        }
+        $csrf = (string) ($_POST['_csrf_token'] ?? $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '');
+        if (!\App\Helpers\Security::verifyCsrfToken($csrf)) {
+            http_response_code(419);
+            header('Content-Type: application/json; charset=utf-8');
+            echo json_encode(['ok' => false, 'error' => 'Invalid CSRF token']);
+            return;
+        }
+        if ($normalizedPath === '/notifications/mark-read') {
+            View::markAllNotificationsRead();
+        } else {
+            View::clearNotifications();
+        }
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode(['ok' => true]);
+        return;
+    }
+
     // Phase 1
     if ($normalizedPath === '/dashboard' && $method === 'GET') { $dashboard->index(); return; }
     if ($normalizedPath === '/profile' && $method === 'GET') { $profile->index(); return; }

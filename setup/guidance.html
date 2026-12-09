@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>ChatForge AI — Complete User &amp; Operations Guidance</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 0;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: #0F172A;
+      background: #FFFFFF;
+      line-height: 1.48;
+      font-size: 10.5pt;
+    }
+    .page {
+      width: 210mm;
+      height: 297mm;
+      padding: 16mm 16mm 14mm 16mm;
+      position: relative;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+    }
+    .page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+    .hero-band {
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 58%, #1E40AF 100%);
+      color: #FFFFFF;
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 16px;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 7px;
+      background: #1E40AF;
+      border: 1px solid rgba(255,255,255,0.28);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: -0.02em;
+    }
+    .brand-name {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .doc-tag {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.24);
+      color: #E2E8F0;
+    }
+    .hero-title {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      margin-bottom: 7px;
+    }
+    .hero-sub {
+      font-size: 11px;
+      color: #CBD5E1;
+      max-width: 92%;
+      line-height: 1.5;
+    }
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 9px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid #E2E8F0;
+    }
+    .page-header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mini-mark {
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      background: #1E40AF;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .page-kicker {
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #1E40AF;
+    }
+    .page-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0F172A;
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #0F172A;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .section-title::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 14px;
+      border-radius: 2px;
+      background: #1E40AF;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 11px;
+      margin-bottom: 13px;
+    }
+    .card {
+      border: 1px solid #E2E8F0;
+      border-radius: 9px;
+      padding: 11px 13px;
+      background: #FFFFFF;
+    }
+    .card-muted {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 9px;
+      padding: 11px 13px;
+    }
+    .card-accent {
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-left: 4px solid #1E40AF;
+      border-radius: 8px;
+      padding: 10px 13px;
+    }
+    .card-warn {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-left: 4px solid #D97706;
+      border-radius: 8px;
+      padding: 10px 13px;
+    }
+    .card-ok {
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      border-left: 4px solid #059669;
+      border-radius: 8px;
+      padding: 10px 13px;
+    }
+    .card h3, .card-muted h3, .card-accent h3, .card-warn h3, .card-ok h3 {
+      font-size: 11px;
+      font-weight: 700;
+      color: #0F172A;
+      margin-bottom: 4px;
+    }
+    .card p, .card-muted p, .card-accent p, .card-warn p, .card-ok p {
+      font-size: 9.4px;
+      color: #475569;
+      line-height: 1.45;
+    }
+    .kpi-value {
+      font-size: 15px;
+      font-weight: 800;
+      color: #1E40AF;
+      margin-bottom: 2px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9px;
+      margin-bottom: 12px;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    th {
+      background: #F1F5F9;
+      color: #334155;
+      text-align: left;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 8px;
+      padding: 6px 9px;
+      border-bottom: 1px solid #CBD5E1;
+    }
+    td {
+      padding: 5.5px 9px;
+      border-bottom: 1px solid #F1F5F9;
+      color: #1E293B;
+      vertical-align: top;
+      line-height: 1.38;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .step-box {
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+      border: 1px solid #E2E8F0;
+      border-radius: 9px;
+      padding: 10px 12px;
+      background: #FFFFFF;
+    }
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: #1E40AF;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .step-body h4 {
+      font-size: 11px;
+      font-weight: 700;
+      color: #0F172A;
+      margin-bottom: 3px;
+    }
+    .step-body p {
+      font-size: 9.4px;
+      color: #475569;
+      line-height: 1.44;
+    }
+    ul.clean {
+      margin-top: 4px;
+      padding-left: 15px;
+    }
+    ul.clean li {
+      font-size: 9.2px;
+      color: #334155;
+      margin-bottom: 3px;
+      line-height: 1.4;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 8.6px;
+      background: #F1F5F9;
+      color: #0F172A;
+      padding: 1px 4px;
+      border-radius: 3px;
+      border: 1px solid #E2E8F0;
+    }
+    pre.code-block {
+      background: #0F172A;
+      color: #E2E8F0;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 7.9px;
+      line-height: 1.48;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 7px 0;
+    }
+    .badge {
+      display: inline-block;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      font-size: 8px;
+      font-weight: 700;
+    }
+    .badge-blue { background: #DBEAFE; color: #1E40AF; }
+    .badge-green { background: #D1FAE5; color: #065F46; }
+    .badge-red { background: #FEE2E2; color: #991B1B; }
+    .badge-amber { background: #FEF3C7; color: #92400E; }
+    .footer {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid #E2E8F0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 8.2px;
+      color: #64748B;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE 1: COVER & PLATFORM OVERVIEW -->
+  <section class="page">
+    <div class="hero-band">
+      <div class="brand-row">
+        <div class="brand-left">
+          <div class="brand-mark">CF</div>
+          <div class="brand-name">ChatForge AI</div>
+        </div>
+        <div class="doc-tag">User &amp; Operations Guidance</div>
+      </div>
+      <h1 class="hero-title">Complete Platform User Guidance</h1>
+      <p class="hero-sub">
+        Step-by-step operating manual for creating, training, testing, branding, embedding, and managing unlimited rule-based website chatbots — with zero external AI fees and full data ownership.
+      </p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="kpi-value">100% Local Engine</div>
+        <h3>Zero External API Costs</h3>
+        <p>Matches visitor questions directly against your approved Q&amp;A database. No monthly token bills, no external AI keys, and zero hallucinations.</p>
+      </div>
+      <div class="card">
+        <div class="kpi-value">Multi-Chatbot</div>
+        <h3>Strict Bot Isolation</h3>
+        <p>Run separate chatbots for Sales, Support, Real Estate, Clinics, or individual client websites — each with isolated Q&amp;As, branding, domains, and leads.</p>
+      </div>
+      <div class="card">
+        <div class="kpi-value">1-Line Embed</div>
+        <h3>Works on Any Website</h3>
+        <p>Drop a single Shadow DOM JavaScript snippet into HTML, WordPress, Shopify, PHP, or React without affecting host website CSS.</p>
+      </div>
+    </div>
+
+    <div class="section-title">Platform Module Directory (14 Core Screens + Header Controls)</div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 24%;">Menu Screen</th>
+          <th style="width: 19%;">Route</th>
+          <th>Purpose &amp; When to Use It</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Dashboard</strong></td>
+          <td><code>/dashboard</code></td>
+          <td>Live executive overview of total chatbots, trained Q&amp;As, conversations, leads, match rate %, and recent activity.</td>
+        </tr>
+        <tr>
+          <td><strong>My Chatbots</strong></td>
+          <td><code>/chatbots</code></td>
+          <td>View, search, activate/pause, duplicate, inspect, or delete any chatbot you manage.</td>
+        </tr>
+        <tr>
+          <td><strong>Create Chatbot</strong></td>
+          <td><code>/chatbots/create</code></td>
+          <td>Launch a new chatbot with welcome text, fallback message, match threshold, typo tolerance, and lead settings.</td>
+        </tr>
+        <tr>
+          <td><strong>Training Center</strong></td>
+          <td><code>/training</code></td>
+          <td>Add, edit, toggle, test, and bulk CSV import/export Q&amp;A training rules (questions, alternates, keywords, priority).</td>
+        </tr>
+        <tr>
+          <td><strong>Training Categories</strong></td>
+          <td><code>/training/categories</code></td>
+          <td>Group Q&amp;As cleanly per chatbot (e.g., Shipping, Pricing, Returns, Appointments).</td>
+        </tr>
+        <tr>
+          <td><strong>Knowledge Base</strong></td>
+          <td><code>/knowledge-base</code></td>
+          <td>Store long-form manual notes or upload safe <code>.txt</code> policy files per chatbot as fallback reference material.</td>
+        </tr>
+        <tr>
+          <td><strong>Chatbot Playground</strong></td>
+          <td><code>/playground</code></td>
+          <td>Simulate live visitor questions, inspect match scores &amp; winning strategy, and quick-train unanswered prompts.</td>
+        </tr>
+        <tr>
+          <td><strong>Conversations</strong></td>
+          <td><code>/conversations</code></td>
+          <td>Audit real visitor chat transcripts, inspect fallback messages, update status, and convert missed questions to Q&amp;As.</td>
+        </tr>
+        <tr>
+          <td><strong>Leads</strong></td>
+          <td><code>/leads</code></td>
+          <td>Manage captured visitor contacts, move pipeline stages (<code>New → Qualified → Converted</code>), and export CSV.</td>
+        </tr>
+        <tr>
+          <td><strong>Appearance Studio</strong></td>
+          <td><code>/appearance</code></td>
+          <td>Customize widget primary color, bottom-left/right position, header title, avatar logo, and preview live interactions.</td>
+        </tr>
+        <tr>
+          <td><strong>Website Integration</strong></td>
+          <td><code>/integration</code></td>
+          <td>Register authorized domains (Allowed Domains security allowlist) and copy the one-line <code>widget.js</code> embed code.</td>
+        </tr>
+        <tr>
+          <td><strong>Analytics</strong></td>
+          <td><code>/analytics</code></td>
+          <td>Monitor rule match rate %, matched vs. fallback daily trends, top-performing Q&amp;As, and unanswered gaps.</td>
+        </tr>
+        <tr>
+          <td><strong>Settings &amp; Profile</strong></td>
+          <td><code>/settings</code>, <code>/profile</code></td>
+          <td>Configure default chatbot presets (threshold, color, lead triggers) and update admin name, email, or password.</td>
+        </tr>
+        <tr>
+          <td><strong>Notification Bell &amp; Banners</strong></td>
+          <td>Top Header Bar</td>
+          <td>Real-time notification bell beside your profile + top-right floating confirmation banners on every save, update, or delete.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="card-accent">
+      <p><strong>Recommended Launch Sequence:</strong> Follow Steps 1–10 across Pages 2–4 in order. Most teams go from first login to a fully trained, branded, and embedded website chatbot in under <strong>20 minutes</strong>.</p>
+    </div>
+
+    <div class="footer">
+      <span>ChatForge AI · User &amp; Operations Guidance</span>
+      <span>Page 1 of 4</span>
+    </div>
+  </section>
+
+  <!-- PAGE 2: CREATING & TRAINING YOUR CHATBOT -->
+  <section class="page">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="mini-mark">CF</div>
+        <span class="page-kicker">Part 1 · Launch &amp; Training Workflow</span>
+      </div>
+      <span style="font-size: 9px; color: #64748B;">ChatForge AI Operations Manual</span>
+    </div>
+
+    <h2 class="page-title">Creating, Structuring &amp; Training Your Chatbot</h2>
+
+    <div class="step-list">
+      <div class="step-box">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h4>Sign In &amp; Secure Your Administrator Account</h4>
+          <p>Open the admin login page and sign in with your credentials. On first login, a yellow security notice prompts you to open <strong>My Profile</strong> and replace the initial password with a strong unique password (minimum 10 characters with mixed case, numbers, and symbols).</p>
+        </div>
+      </div>
+
+      <div class="step-box">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h4>Create Your Chatbot (<code>Create Chatbot</code>)</h4>
+          <p>Give your chatbot a clear business name (e.g., <em>Storefront Support Assistant</em> or <em>Dental Clinic Concierge</em>) and configure:</p>
+          <ul class="clean">
+            <li><strong>Welcome Message:</strong> First greeting shown when visitors open the chat bubble (e.g., <em>"Hi! Ask me about pricing, delivery, or booking a demo."</em>).</li>
+            <li><strong>Fallback Message:</strong> Polite reply used when no training rule reaches your confidence threshold.</li>
+            <li><strong>Confidence Threshold (Default 70%):</strong> Use <code>65%–70%</code> for flexible FAQ matching, or <code>75%–85%</code> for strict accuracy in legal/medical/billing topics.</li>
+            <li><strong>Typo Tolerance (Levenshtein):</strong> Keep enabled so misspellings like <code>shiping</code> or <code>refnd</code> still match correctly.</li>
+            <li><strong>Lead Capture Trigger:</strong> Choose <em>After Fallback</em> (best for support bots), <em>After First Message</em>, or <em>Always Available</em> (best for sales/real-estate bots).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step-box">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h4>Organize Topics (<code>Training Categories</code>)</h4>
+          <p>Select your active chatbot at the top of <strong>Training Categories</strong> and add 3–6 clear categories such as <em>Pricing &amp; Plans</em>, <em>Orders &amp; Shipping</em>, <em>Returns</em>, and <em>Contact &amp; Hours</em>. Categories are strictly isolated per chatbot so client workspaces never mix.</p>
+        </div>
+      </div>
+
+      <div class="step-box">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h4>Add High-Accuracy Q&amp;A Rules (<code>Training Center</code>)</h4>
+          <p>Every Q&amp;A entry feeds the local matching engine. Fill these fields thoughtfully for near-100% accuracy:</p>
+          <ul class="clean">
+            <li><strong>Primary Question:</strong> The clearest phrasing visitors ask (e.g., <em>"What is your return policy?"</em>).</li>
+            <li><strong>Alternate Questions:</strong> Add 2–4 natural variations separated by new lines (e.g., <em>"How do I return an order?"</em>, <em>"Can I get a refund?"</em>).</li>
+            <li><strong>Keywords:</strong> Comma-separated high-signal terms (e.g., <code>return, refund, exchange, money back</code>). Avoid generic filler words like <code>the, hello, please</code>.</li>
+            <li><strong>Approved Answer:</strong> Clear, concise, accurate answer in plain text. Include links, hours, or next steps directly.</li>
+            <li><strong>Priority (1–10):</strong> Higher priority wins ties when two questions score equally.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card-muted">
+        <h3>Bulk CSV Import &amp; Export</h3>
+        <p style="margin-bottom: 5px;">Migrate existing FAQs in seconds from <strong>Training Center → Import CSV</strong>. Required header columns:</p>
+        <pre class="code-block">category,question,alternate_questions,keywords,answer,priority,is_active</pre>
+        <p>Duplicate questions for the same chatbot are safely skipped, missing categories auto-create inside that chatbot, and exported CSV files automatically neutralize Excel formula prefixes (<code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>).</p>
+      </div>
+      <div class="card-muted">
+        <h3>Knowledge Base (<code>.txt</code> Reference Files)</h3>
+        <p style="margin-bottom: 5px;">Use <strong>Knowledge Base</strong> to store supplementary product specs, service menus, or policy documents per chatbot:</p>
+        <ul class="clean">
+          <li>Add entries either as <strong>Manual Text</strong> or by uploading plain <code>.txt</code> files.</li>
+          <li>Uploaded files are stored outside the web-accessible <code>/public</code> directory for security.</li>
+          <li>Toggle any entry <em>Active / Inactive</em> at any time without deleting it.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>ChatForge AI · User &amp; Operations Guidance</span>
+      <span>Page 2 of 4</span>
+    </div>
+  </section>
+
+  <!-- PAGE 3: TESTING, BRANDING & EMBEDDING -->
+  <section class="page">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="mini-mark">CF</div>
+        <span class="page-kicker">Part 2 · Testing, Branding &amp; Website Embedding</span>
+      </div>
+      <span style="font-size: 9px; color: #64748B;">ChatForge AI Operations Manual</span>
+    </div>
+
+    <h2 class="page-title">Testing Accuracy, Customizing Design &amp; Going Live</h2>
+
+    <div class="section-title">Step 5 · Understand &amp; Test the Matching Engine (Chatbot Playground)</div>
+    <p style="font-size: 9.4px; color: #475569; margin-bottom: 8px;">
+      Before publishing any chatbot, open <strong>Chatbot Playground</strong>, choose your chatbot, and test 10–15 real customer questions (including intentional typos and short phrases). The right-hand <strong>Match Diagnostics</strong> panel displays the normalized text, winning confidence score, and which strategy matched:
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 24%;">Matching Strategy</th>
+          <th style="width: 14%;">Score Range</th>
+          <th>How It Evaluates Visitor Messages</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Exact Question</strong></td>
+          <td><span class="badge badge-green">100%</span></td>
+          <td>Matches a trained primary question identically after lowercasing and punctuation cleanup.</td>
+        </tr>
+        <tr>
+          <td><strong>Alternate Question</strong></td>
+          <td><span class="badge badge-green">95%</span></td>
+          <td>Matches any of your configured alternate question phrasings.</td>
+        </tr>
+        <tr>
+          <td><strong>Exact Keyword / Weighted</strong></td>
+          <td><span class="badge badge-blue">72% – 92%</span></td>
+          <td>Scores overlap against your trained keywords while ignoring common conversational stop words.</td>
+        </tr>
+        <tr>
+          <td><strong>Typo Tolerance (Levenshtein)</strong></td>
+          <td><span class="badge badge-blue">70% – 88%</span></td>
+          <td>Automatically handles minor spelling mistakes (e.g., <em>"delivry time"</em> → <em>"delivery time"</em>).</td>
+        </tr>
+        <tr>
+          <td><strong>Fallback + Lead Prompt</strong></td>
+          <td><span class="badge badge-amber">&lt; Threshold</span></td>
+          <td>Logs the missed query as an Unanswered Question, sends your polite fallback reply, and optionally opens the Lead Form.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="card-ok" style="margin-bottom: 12px;">
+      <p><strong>1-Click Quick-Train Tip:</strong> Whenever a test question falls back in the Playground, type the approved answer right inside the <em>Quick-Add Unanswered Question</em> panel and click <strong>Save to Training Center</strong> — the bot learns it immediately.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Step 6 · Brand Your Widget (<code>Appearance Studio</code>)</h3>
+        <ul class="clean">
+          <li>Pick your exact brand hex color (header, launcher button, and visitor message bubbles update instantly).</li>
+          <li>Choose <strong>Bottom Right</strong> or <strong>Bottom Left</strong> launcher placement.</li>
+          <li>Set custom Widget Title, Subtitle, Input Placeholder, and toggle quick starter suggestion chips.</li>
+          <li>Upload a clean square avatar/logo (<code>PNG</code>, <code>JPG</code>, or <code>WEBP</code>; SVG &amp; unsafe files are blocked automatically).</li>
+          <li>Test the live interactive preview directly on screen before clicking <strong>Save Appearance</strong>.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Step 7 · Whitelist Domains (<code>Website Integration</code>)</h3>
+        <ul class="clean">
+          <li>Every chatbot has a unique public ID (example: <code>cb_4d1a77c92e8f60b3a15d9e2b</code>).</li>
+          <li>Add the exact domain(s) where the widget will run under <strong>Allowed Domains</strong> (e.g., <code>myclient.com</code>, <code>www.myclient.com</code>).</li>
+          <li>Do <strong>not</strong> include <code>https://</code> or trailing paths — ChatForge normalizes bare hostnames automatically.</li>
+          <li>Wildcards (<code>*</code>) are blocked for security. Unauthorized websites attempting to embed your snippet receive HTTP <code>403</code>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-title">Embed Code — Paste Once Before the Closing &lt;/body&gt; Tag</div>
+    <pre class="code-block">&lt;script src="https://chat.yourdomain.com/widget.js" data-chatbot-id="cb_YOUR_PUBLIC_ID" async&gt;&lt;/script&gt;</pre>
+    <div class="grid-3" style="margin-top: 8px; margin-bottom: 0;">
+      <div class="card-muted">
+        <h3>HTML / PHP / Custom</h3>
+        <p>Paste directly above <code>&lt;/body&gt;</code> in your layout footer template (e.g., <code>footer.php</code> or <code>index.html</code>).</p>
+      </div>
+      <div class="card-muted">
+        <h3>WordPress</h3>
+        <p>Add via <em>WPCode / Insert Headers and Footers</em> in the Footer Scripts box, or inside your child theme's <code>footer.php</code>.</p>
+      </div>
+      <div class="card-muted">
+        <h3>Shopify / Webflow / React</h3>
+        <p>Paste inside <code>theme.liquid</code> (Shopify), Project Custom Code Footer (Webflow), or <code>index.html</code> (React/Vue).</p>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>ChatForge AI · User &amp; Operations Guidance</span>
+      <span>Page 3 of 4</span>
+    </div>
+  </section>
+
+  <!-- PAGE 4: DAILY OPERATIONS, LEADS, ANALYTICS & NOTIFICATIONS -->
+  <section class="page">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="mini-mark">CF</div>
+        <span class="page-kicker">Part 3 · Daily Operations, Lead Pipeline &amp; Continuous Improvement</span>
+      </div>
+      <span style="font-size: 9px; color: #64748B;">ChatForge AI Operations Manual</span>
+    </div>
+
+    <h2 class="page-title">Managing Conversations, Leads, Analytics &amp; Real-Time Alerts</h2>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Step 8 · Audit Chats (<code>Conversations</code>)</h3>
+        <ul class="clean">
+          <li>Filter conversations by specific chatbot or status (<code>Open</code>, <code>Resolved</code>, <code>Archived</code>).</li>
+          <li>Click any session to read every visitor message, bot reply, and exact <strong>Match Score %</strong>.</li>
+          <li>Spot any fallback turn and click <strong>Convert to Training Q&amp;A</strong> to permanently fix gaps in real visitor language.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Step 9 · Work Your Pipeline (<code>Leads</code>)</h3>
+        <ul class="clean">
+          <li>Every name, email, phone, and inquiry captured by the widget lands here tagged with its source chatbot.</li>
+          <li>Move leads through stages: <span class="badge badge-blue">New</span> → <span class="badge badge-amber">Contacted</span> → <span class="badge badge-green">Qualified / Converted</span>.</li>
+          <li>Export filtered leads to Excel/Google Sheets with 1-click <strong>Formula-Safe CSV Export</strong>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Step 10 · Track ROI (<code>Analytics</code> &amp; <code>Settings</code>)</h3>
+        <ul class="clean">
+          <li>Switch between <em>All Chatbots</em> or a single client chatbot to review <strong>Match Rate %</strong> and <strong>Lead Conversion Rate %</strong>.</li>
+          <li>Inspect the daily <em>Matched vs. Fallback</em> chart and Top Matched Q&amp;As to see what customers ask most.</li>
+          <li>Use <strong>Settings</strong> to set global defaults (threshold, widget color, position, lead trigger) for newly created chatbots.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Real-Time Notification Bell &amp; Status Banners</h3>
+        <ul class="clean">
+          <li><strong>Top-Right Banners:</strong> Every create, update, toggle, import, or delete action immediately displays a floating confirmation banner (green for saved/updated, red for deleted/error).</li>
+          <li><strong>Header Notification Bell:</strong> Sits beside your Profile with a live unread badge. Click to inspect recent timestamped changes, click <em>Mark all read</em>, or <em>Clear</em> history.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-title">Weekly 10-Minute Optimization Routine (Keep Match Rate Above 85%)</div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 22%;">Weekly Task</th>
+          <th style="width: 24%;">Where to Go</th>
+          <th>Action to Take</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Review Missed Queries</strong></td>
+          <td><code>Analytics</code> / <code>Conversations</code></td>
+          <td>Check the top 5 unanswered questions from the week and add them to <strong>Training Center</strong> with 2–3 alternate phrasings.</td>
+        </tr>
+        <tr>
+          <td><strong>Follow Up New Leads</strong></td>
+          <td><code>Leads</code></td>
+          <td>Filter by stage <code>New</code>, contact prospects quickly, and move status to <code>Contacted</code> or <code>Qualified</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>Refresh Seasonal Offers</strong></td>
+          <td><code>Training Center</code></td>
+          <td>Update pricing, holiday hours, or promo answers — changes take effect live on embedded websites instantly.</td>
+        </tr>
+        <tr>
+          <td><strong>Backup Q&amp;As &amp; Leads</strong></td>
+          <td><code>Training</code> &amp; <code>Leads</code></td>
+          <td>Export CSV backups monthly (or schedule automated MySQL backups on your server).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="section-title">Quick User FAQ &amp; Best Practices</div>
+    <div class="grid-2" style="margin-bottom: 0;">
+      <div class="card-warn">
+        <h3>Widget Not Appearing on Website?</h3>
+        <p>1) Confirm the chatbot status is <strong>Active</strong> in <em>My Chatbots</em>.<br>
+        2) Verify the exact host domain (without <code>https://</code>) is added &amp; active under <em>Website Integration → Allowed Domains</em>.<br>
+        3) Ensure the script URL loads over <code>https://</code> on HTTPS websites.</p>
+      </div>
+      <div class="card-accent">
+        <h3>Bot Returning Fallback Too Often?</h3>
+        <p>1) Test the exact phrase in <em>Chatbot Playground</em> to see its score.<br>
+        2) Lower threshold slightly (e.g., <code>70% → 62%</code>) and enable <strong>Typo Tolerance</strong>.<br>
+        3) Add shorter root keywords (e.g., <code>price, cost, fee</code>) and alternate phrasings to the Q&amp;A.</p>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>ChatForge AI · User &amp; Operations Guidance</span>
+      <span>Page 4 of 4</span>
+    </div>
+  </section>
+
+</body>
+</html>

@@ -22,7 +22,7 @@ final class Database
         $port = Env::get('DB_PORT', '3306');
         $dbName = Env::get('DB_DATABASE', 'chatforge_ai');
         $username = Env::get('DB_USERNAME', 'root');
-        $password = Env::get('DB_PASSWORD', 'root');
+        $password = Env::get('DB_PASSWORD', '');
 
         $dsn = sprintf('mysql:host=%s;port=%s;dbname=%s;charset=utf8mb4', $host, $port, $dbName);
 

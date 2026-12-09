@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>ChatForge AI — Technical Installation &amp; Deployment Setup Guide</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 0;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: #0F172A;
+      background: #FFFFFF;
+      line-height: 1.46;
+      font-size: 10pt;
+    }
+    .page {
+      width: 210mm;
+      height: 297mm;
+      padding: 15mm 15.5mm 13.5mm 15.5mm;
+      position: relative;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+    }
+    .page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+    .hero-band {
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 55%, #0F766E 100%);
+      color: #FFFFFF;
+      border-radius: 12px;
+      padding: 20px 23px;
+      margin-bottom: 15px;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 7px;
+      background: #1E40AF;
+      border: 1px solid rgba(255,255,255,0.28);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .brand-name {
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .doc-tag {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.26);
+      color: #E2E8F0;
+    }
+    .hero-title {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      margin-bottom: 6px;
+    }
+    .hero-sub {
+      font-size: 10.6px;
+      color: #CBD5E1;
+      max-width: 94%;
+      line-height: 1.48;
+    }
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      border-bottom: 2px solid #E2E8F0;
+    }
+    .page-header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mini-mark {
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      background: #1E40AF;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .page-kicker {
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #1E40AF;
+    }
+    .page-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0F172A;
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: #0F172A;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .section-title::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 13px;
+      border-radius: 2px;
+      background: #1E40AF;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 11px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+      margin-bottom: 13px;
+    }
+    .card {
+      border: 1px solid #E2E8F0;
+      border-radius: 9px;
+      padding: 10px 12px;
+      background: #FFFFFF;
+    }
+    .card-muted {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 9px;
+      padding: 10px 12px;
+    }
+    .card-accent {
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-left: 4px solid #1E40AF;
+      border-radius: 8px;
+      padding: 9px 12px;
+    }
+    .card-warn {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-left: 4px solid #D97706;
+      border-radius: 8px;
+      padding: 9px 12px;
+    }
+    .card-ok {
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      border-left: 4px solid #059669;
+      border-radius: 8px;
+      padding: 9px 12px;
+    }
+    .card h3, .card-muted h3 {
+      font-size: 10.6px;
+      font-weight: 700;
+      color: #0F172A;
+      margin-bottom: 4px;
+    }
+    .card p, .card-muted p, .card-accent p, .card-warn p, .card-ok p {
+      font-size: 9px;
+      color: #475569;
+      line-height: 1.42;
+    }
+    .req-num {
+      font-size: 13px;
+      font-weight: 800;
+      color: #1E40AF;
+      margin-bottom: 2px;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 8.3px;
+      background: #F1F5F9;
+      color: #0F172A;
+      padding: 1px 4px;
+      border-radius: 3px;
+      border: 1px solid #E2E8F0;
+    }
+    pre.code-block {
+      background: #0F172A;
+      color: #E2E8F0;
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 8px;
+      line-height: 1.46;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-bottom: 10px;
+    }
+    pre.tree-block {
+      background: #F8FAFC;
+      color: #0F172A;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 8px;
+      line-height: 1.46;
+      white-space: pre;
+      margin-bottom: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.6px;
+      margin-bottom: 11px;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    th {
+      background: #F1F5F9;
+      color: #334155;
+      text-align: left;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 7.8px;
+      padding: 5.5px 8px;
+      border-bottom: 1px solid #CBD5E1;
+    }
+    td {
+      padding: 5px 8px;
+      border-bottom: 1px solid #F1F5F9;
+      color: #1E293B;
+      vertical-align: top;
+      line-height: 1.38;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    ol.steps, ul.clean {
+      padding-left: 16px;
+      margin-bottom: 8px;
+    }
+    ol.steps li, ul.clean li {
+      font-size: 9px;
+      color: #334155;
+      margin-bottom: 4px;
+      line-height: 1.42;
+    }
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px 12px;
+      margin-bottom: 11px;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      font-size: 8.8px;
+      color: #1E293B;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 7px;
+      padding: 6.5px 9px;
+    }
+    .check-box {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      border: 1.5px solid #1E40AF;
+      color: #1E40AF;
+      font-size: 9px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .footer {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid #E2E8F0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 8.2px;
+      color: #64748B;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE 1: SYSTEM REQUIREMENTS & FOLDER ARCHITECTURE -->
+  <section class="page">
+    <div class="hero-band">
+      <div class="brand-row">
+        <div class="brand-left">
+          <div class="brand-mark">CF</div>
+          <div class="brand-name">ChatForge AI</div>
+        </div>
+        <div class="doc-tag">Technical Installation &amp; Setup Guide</div>
+      </div>
+      <h1 class="hero-title">Installation, Database &amp; Server Setup Guide</h1>
+      <p class="hero-sub">
+        Complete step-by-step deployment documentation for XAMPP, MAMP, macOS PHP CLI, cPanel Shared Hosting, and Linux VPS (Apache &amp; Nginx) — Core PHP 8.2+ &amp; MySQL 8 with zero Composer, Node, or AI API key dependencies.
+      </p>
+    </div>
+
+    <div class="section-title">1. Server &amp; Runtime Requirements</div>
+    <div class="grid-4">
+      <div class="card">
+        <div class="req-num">PHP 8.2+</div>
+        <h3>Core Extensions</h3>
+        <p><code>pdo_mysql</code>, <code>mbstring</code>, <code>json</code>, <code>fileinfo</code>, <code>session</code></p>
+      </div>
+      <div class="card">
+        <div class="req-num">MySQL 8.0+</div>
+        <h3>or MariaDB 10.6+</h3>
+        <p>InnoDB engine with <code>utf8mb4_unicode_ci</code> collation.</p>
+      </div>
+      <div class="card">
+        <div class="req-num">Apache / Nginx</div>
+        <h3>URL Rewriting</h3>
+        <p>Apache <code>mod_rewrite</code> enabled, or Nginx <code>try_files</code> rule.</p>
+      </div>
+      <div class="card">
+        <div class="req-num">Zero Build</div>
+        <h3>No External APIs</h3>
+        <p>No Composer, no npm, and zero paid AI keys required on server.</p>
+      </div>
+    </div>
+
+    <div class="section-title">2. Project Folder Structure (<code>chatforge-ai/</code>)</div>
+    <pre class="tree-block">chatforge-ai/
+├── .env.example                 # Copy to .env and enter your MySQL credentials
+├── .htaccess                    # Safe subfolder rewrite forwarding into /public (Apache)
+├── app/
+│   ├── Controllers/             # 14 MVC controllers (Auth, Chatbot, Training, Widget API, Leads, etc.)
+│   ├── Core/                    # Database (PDO), Router, Env, AuthMiddleware, Session
+│   ├── Helpers/                 # Security (CSRF, XSS, Rate Limit), View (Flash + Notifications)
+│   ├── Models/                  # Parameterized PDO models strictly scoped by user_id &amp; chatbot_id
+│   ├── Services/                # ChatbotMatchingService (Rule-Based + Levenshtein Engine)
+│   └── Views/                   # AdminLTE 4 layout + modular Bootstrap 5 templates
+├── database/
+│   ├── schema.sql               # 14 InnoDB tables with foreign keys, indexes &amp; constraints
+│   └── seed.sql                 # Initial admin account + demo chatbots, Q&amp;As &amp; sample leads
+├── public/                      # &lt;-- POINT YOUR PRODUCTION WEB SERVER DOCUMENT ROOT HERE
+│   ├── .htaccess                # Front-controller rewrite to index.php
+│   ├── index.php                # Application entry point
+│   ├── widget.js                # Standalone Shadow DOM embed script (zero host CSS conflict)
+│   ├── assets/css/              # Custom AdminLTE executive theme &amp; notification styles
+│   └── uploads/                 # Validated chatbot branding images (PNG/JPG/WEBP only)
+├── routes/web.php               # All authenticated admin routes + public widget API routes
+├── storage/uploads/knowledge/   # Non-public .txt Knowledge Base uploads (blocked from direct HTTP)
+└── tests/                       # 3 standalone PHP CLI unit &amp; security verification suites</pre>
+
+    <div class="section-title">3. Environment Configuration Reference (<code>.env</code>)</div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 26%;">Variable</th>
+          <th style="width: 28%;">Local Dev Value</th>
+          <th style="width: 26%;">Production Value</th>
+          <th>Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>APP_ENV</code> / <code>APP_DEBUG</code></td>
+          <td><code>local</code> / <code>false</code></td>
+          <td><code>production</code> / <code>false</code></td>
+          <td>Always keep <code>APP_DEBUG=false</code> in production to hide stack traces.</td>
+        </tr>
+        <tr>
+          <td><code>APP_URL</code></td>
+          <td><code>http://127.0.0.1:8080</code></td>
+          <td><code>https://chat.domain.com</code></td>
+          <td>Base URL used for generated widget embed snippets.</td>
+        </tr>
+        <tr>
+          <td><code>DB_HOST</code> / <code>DB_PORT</code></td>
+          <td><code>127.0.0.1</code> / <code>3306</code></td>
+          <td><code>localhost</code> (or DB host)</td>
+          <td>Use <code>127.0.0.1</code> (or MAMP port <code>8889</code>) to force TCP.</td>
+        </tr>
+        <tr>
+          <td><code>DB_DATABASE</code></td>
+          <td><code>chatforge_ai</code></td>
+          <td><code>cpaneluser_chatforge</code></td>
+          <td>Target MySQL schema imported from <code>database/schema.sql</code>.</td>
+        </tr>
+        <tr>
+          <td><code>DB_USERNAME</code> / <code>DB_PASSWORD</code></td>
+          <td><code>root</code> / <em>(your pass)</em></td>
+          <td>Dedicated least-privilege user</td>
+          <td>Never commit <code>.env</code> to public Git repositories.</td>
+        </tr>
+        <tr>
+          <td><code>SESSION_SECURE</code></td>
+          <td><code>false</code> (HTTP)</td>
+          <td><code>true</code> (HTTPS required)</td>
+          <td>Locks session cookies to HTTPS + HttpOnly + SameSite=Lax.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="footer">
+      <span>ChatForge AI · Technical Installation &amp; Setup Guide</span>
+      <span>Page 1 of 4</span>
+    </div>
+  </section>
+
+  <!-- PAGE 2: LOCAL SETUP (MACOS CLI, XAMPP, MAMP, WAMP) -->
+  <section class="page">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="mini-mark">CF</div>
+        <span class="page-kicker">Option A · Local Computer Setup</span>
+      </div>
+      <span style="font-size: 9px; color: #64748B;">ChatForge AI Setup Guide</span>
+    </div>
+
+    <h2 class="page-title">Local Installation: macOS PHP CLI, XAMPP, MAMP &amp; WAMP</h2>
+
+    <div class="section-title">Method 1 · Fastest Local Run (macOS / Linux Built-in PHP Server)</div>
+    <p style="font-size: 9px; color: #475569; margin-bottom: 6px;">Ideal for quick testing and development with zero Apache configuration needed:</p>
+    <pre class="code-block"># 1. Enter project directory &amp; create environment file
+cd chatforge-ai
+cp .env.example .env
+chmod -R 775 storage public/uploads
+
+# 2. Create database &amp; import schema + demo seed data
+mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS chatforge_ai CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+mysql -u root -p chatforge_ai &lt; database/schema.sql
+mysql -u root -p chatforge_ai &lt; database/seed.sql
+
+# 3. Edit .env with your MySQL password, then start PHP server pointing to /public
+php -S 127.0.0.1:8080 -t public</pre>
+    <div class="card-ok" style="margin-bottom: 12px;">
+      <p><strong>Open in Browser:</strong> Visit <code>http://127.0.0.1:8080/login</code> &nbsp;|&nbsp; <strong>Default Email:</strong> <code>admin@chatforge.local</code> &nbsp;|&nbsp; <strong>Default Password:</strong> <code>Admin@12345!</code> (change immediately after login).</p>
+    </div>
+
+    <div class="section-title">Method 2 · XAMPP (Windows/macOS) or MAMP (macOS) Setup</div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Step-by-Step in XAMPP / MAMP</h3>
+        <ol class="steps">
+          <li>Start <strong>Apache</strong> and <strong>MySQL</strong> from the XAMPP or MAMP Control Panel.</li>
+          <li>Copy the entire <code>chatforge-ai</code> folder into your web directory:<br>
+            &bull; Windows XAMPP: <code>C:\xampp\htdocs\chatforge-ai</code><br>
+            &bull; macOS XAMPP: <code>/Applications/XAMPP/htdocs/chatforge-ai</code><br>
+            &bull; macOS MAMP: <code>/Applications/MAMP/htdocs/chatforge-ai</code>
+          </li>
+          <li>Open <strong>phpMyAdmin</strong> (<code>http://localhost/phpmyadmin</code>), click <strong>New</strong>, and create database <code>chatforge_ai</code> with collation <code>utf8mb4_unicode_ci</code>.</li>
+          <li>Select <code>chatforge_ai</code> → click <strong>Import</strong> → upload <code>database/schema.sql</code> → click <strong>Go</strong>.</li>
+          <li>Repeat <strong>Import</strong> with <code>database/seed.sql</code> to load the admin account and starter demo bots.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Configure <code>.env</code> &amp; Access URL</h3>
+        <ol class="steps">
+          <li>Duplicate <code>.env.example</code> and rename the copy to <code>.env</code> inside <code>chatforge-ai/</code>.</li>
+          <li>Match your local MySQL credentials:<br>
+            &bull; <strong>XAMPP default:</strong> <code>DB_PORT=3306</code>, <code>DB_USERNAME=root</code>, <code>DB_PASSWORD=</code> (empty)<br>
+            &bull; <strong>MAMP default:</strong> <code>DB_PORT=8889</code>, <code>DB_USERNAME=root</code>, <code>DB_PASSWORD=root</code>
+          </li>
+          <li>Set <code>APP_URL</code> to your local folder URL (e.g., <code>http://localhost/chatforge-ai/public</code>).</li>
+          <li>Open <code>http://localhost/chatforge-ai/public/login</code> (or <code>http://localhost:8888/chatforge-ai/public/login</code> on MAMP).</li>
+          <li>Ensure <code>mod_rewrite</code> and <code>AllowOverride All</code> are enabled in Apache <code>httpd.conf</code>.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="section-title">What Gets Created in MySQL (14 Normalized Tables)</div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 24%;">Table Group</th>
+          <th>Database Tables</th>
+          <th style="width: 34%;">Security &amp; Integrity Guarantees</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Auth &amp; Accounts</strong></td>
+          <td><code>users</code>, <code>login_attempts</code>, <code>platform_settings</code></td>
+          <td><code>password_hash(PASSWORD_DEFAULT)</code> + IP/email brute-force lockout.</td>
+        </tr>
+        <tr>
+          <td><strong>Chatbots &amp; Security</strong></td>
+          <td><code>chatbots</code>, <code>chatbot_allowed_domains</code></td>
+          <td>Cryptographic <code>cb_</code> public IDs + strict <code>user_id</code> ownership.</td>
+        </tr>
+        <tr>
+          <td><strong>Training &amp; Knowledge</strong></td>
+          <td><code>training_categories</code>, <code>training_qa</code>, <code>knowledge_entries</code>, <code>unanswered_questions</code></td>
+          <td>All queries strictly filtered by <code>chatbot_id</code> to prevent cross-bot leaks.</td>
+        </tr>
+        <tr>
+          <td><strong>Live Chat &amp; CRM</strong></td>
+          <td><code>conversations</code>, <code>messages</code>, <code>leads</code>, <code>analytics_daily</code>, <code>widget_rate_limits</code></td>
+          <td>Cascading foreign keys, match score logging, and per-IP widget throttling.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="footer">
+      <span>ChatForge AI · Technical Installation &amp; Setup Guide</span>
+      <span>Page 2 of 4</span>
+    </div>
+  </section>
+
+  <!-- PAGE 3: PRODUCTION DEPLOYMENT (CPANEL & VPS) -->
+  <section class="page">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="mini-mark">CF</div>
+        <span class="page-kicker">Option B · Production Server Deployment</span>
+      </div>
+      <span style="font-size: 9px; color: #64748B;">ChatForge AI Setup Guide</span>
+    </div>
+
+    <h2 class="page-title">Deploying Live on cPanel Shared Hosting or Linux VPS</h2>
+
+    <div class="section-title">Method 1 · cPanel / Shared Hosting (Recommended for Freelancers &amp; Agencies)</div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>1. Domain &amp; File Upload</h3>
+        <ol class="steps">
+          <li>In cPanel, create a dedicated subdomain (recommended: <code>chat.youragency.com</code> or <code>bot.clientdomain.com</code>).</li>
+          <li>Set the subdomain's <strong>Document Root</strong> directly to <code>/home/username/chatforge-ai/public</code> so <code>.env</code>, <code>app/</code>, and <code>storage/</code> remain completely outside public HTTP access.</li>
+          <li>Zip the <code>chatforge-ai</code> folder, upload via cPanel <strong>File Manager</strong>, and extract it into <code>/home/username/chatforge-ai</code>.</li>
+          <li>Set writable permissions (<code>755</code> or <code>775</code>) on <code>storage/uploads/knowledge</code> and <code>public/uploads</code>.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>2. Database, SSL &amp; PHP Version</h3>
+        <ol class="steps">
+          <li>Open cPanel <strong>Select PHP Version</strong> (or MultiPHP Manager) and choose <strong>PHP 8.2</strong> or <strong>8.3</strong> with <code>pdo_mysql</code>, <code>mbstring</code>, and <code>fileinfo</code> enabled.</li>
+          <li>Open <strong>MySQL Database Wizard</strong> → create DB + user with <em>All Privileges</em> → import <code>database/schema.sql</code> and <code>database/seed.sql</code> in phpMyAdmin.</li>
+          <li>Enable Free AutoSSL / Let's Encrypt HTTPS for the domain.</li>
+          <li>Edit <code>.env</code>: set <code>APP_ENV=production</code>, <code>APP_DEBUG=false</code>, <code>APP_URL=https://chat.youragency.com</code>, and <code>SESSION_SECURE=true</code>.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="section-title">Method 2 · Ubuntu / Debian VPS (Apache 2.4 or Nginx + PHP-FPM)</div>
+    <div class="grid-2">
+      <div>
+        <p style="font-size: 8.8px; font-weight: 700; color: #0F172A; margin-bottom: 4px;">Apache VirtualHost (<code>/etc/apache2/sites-available/chatforge.conf</code>)</p>
+        <pre class="code-block">&lt;VirtualHost *:443&gt;
+  ServerName chat.yourdomain.com
+  DocumentRoot /var/www/chatforge-ai/public
+
+  &lt;Directory /var/www/chatforge-ai/public&gt;
+    AllowOverride All
+    Require all granted
+  &lt;/Directory&gt;
+
+  SSLEngine on
+  SSLCertificateFile /etc/letsencrypt/live/chat.yourdomain.com/fullchain.pem
+  SSLCertificateKeyFile /etc/letsencrypt/live/chat.yourdomain.com/privkey.pem
+&lt;/VirtualHost&gt;
+# Enable: sudo a2enmod rewrite ssl &amp;&amp; sudo a2ensite chatforge &amp;&amp; sudo systemctl reload apache2</pre>
+      </div>
+      <div>
+        <p style="font-size: 8.8px; font-weight: 700; color: #0F172A; margin-bottom: 4px;">Nginx Server Block (<code>/etc/nginx/sites-available/chatforge</code>)</p>
+        <pre class="code-block">server {
+  listen 443 ssl http2;
+  server_name chat.yourdomain.com;
+  root /var/www/chatforge-ai/public;
+  index index.php;
+
+  location / {
+    try_files $uri $uri/ /index.php?$query_string;
+  }
+  location ~ \.php$ {
+    include snippets/fastcgi-php.conf;
+    fastcgi_pass unix:/run/php/php8.2-fpm.sock;
+  }
+  location ~ /\.(?!well-known) { deny all; }
+}</pre>
+      </div>
+    </div>
+
+    <div class="card-accent" style="margin-bottom: 10px;">
+      <p><strong>Client Handoff Strategy (Freelancers / Agencies):</strong> You can either <strong>(A)</strong> host one central ChatForge AI installation on your own domain (<code>chat.youragency.com</code>) and create a separate isolated chatbot per paying client for monthly recurring retainers, or <strong>(B)</strong> deploy a fresh copy directly onto each client's cPanel/VPS for a one-time handover fee.</p>
+    </div>
+
+    <div class="card-warn">
+      <p><strong>Production Security Warning:</strong> If deploying inside a subfolder instead of pointing Document Root to <code>/public</code>, verify that opening <code>https://yourdomain.com/chatforge-ai/.env</code> returns <strong>403 Forbidden</strong> or <strong>404 Not Found</strong>. Never allow <code>.env</code> or <code>storage/</code> to be downloadable over HTTP.</p>
+    </div>
+
+    <div class="footer">
+      <span>ChatForge AI · Technical Installation &amp; Setup Guide</span>
+      <span>Page 3 of 4</span>
+    </div>
+  </section>
+
+  <!-- PAGE 4: VERIFICATION TESTS, CHECKLIST & TROUBLESHOOTING -->
+  <section class="page">
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="mini-mark">CF</div>
+        <span class="page-kicker">Final Verification · Automated Tests &amp; Troubleshooting</span>
+      </div>
+      <span style="font-size: 9px; color: #64748B;">ChatForge AI Setup Guide</span>
+    </div>
+
+    <h2 class="page-title">Automated Verification Tests, Go-Live Checklist &amp; Fixes</h2>
+
+    <div class="section-title">1. Run Bundled PHP CLI Test Suites (Zero External Dependencies)</div>
+    <p style="font-size: 9px; color: #475569; margin-bottom: 5px;">Run these three scripts from the <code>chatforge-ai</code> folder after installation to confirm matching accuracy, domain security, CSV safety, and strict chatbot isolation:</p>
+    <pre class="code-block">cd chatforge-ai
+php tests/ChatbotMatchingServiceTest.php   # Verifies exact, keyword, typo tolerance &amp; isolation
+php tests/PublicWidgetSecurityTest.php     # Verifies domain allowlist 403 blocking &amp; Shadow DOM safety
+php tests/BusinessModulesTest.php          # Verifies Knowledge Base .txt rules, Leads CSV &amp; Analytics</pre>
+
+    <div class="section-title">2. Production Go-Live Checklist (8 Mandatory Checks)</div>
+    <div class="checklist">
+      <div class="check-item">
+        <span class="check-box">&#10003;</span>
+        <span><strong>HTTPS Active:</strong> Admin URL &amp; <code>widget.js</code> load over valid SSL with <code>SESSION_SECURE=true</code>.</span>
+      </div>
+      <div class="check-item">
+        <span class="check-box">&#10003;</span>
+        <span><strong>Password Changed:</strong> Default <code>Admin@12345!</code> replaced via <em>My Profile</em>.</span>
+      </div>
+      <div class="check-item">
+        <span class="check-box">&#10003;</span>
+        <span><strong>Debug Disabled:</strong> <code>APP_ENV=production</code> and <code>APP_DEBUG=false</code> in <code>.env</code>.</span>
+      </div>
+      <div class="check-item">
+        <span class="check-box">&#10003;</span>
+        <span><strong>Writable Uploads:</strong> <code>public/uploads</code> &amp; <code>storage/uploads/knowledge</code> writable by web user.</span>
+      </div>
+      <div class="check-item">
+        <span class="check-box">&#10003;</span>
+        <span><strong>Domain Allowlist Set:</strong> Exact client hostname added in <em>Website Integration → Allowed Domains</em>.</span>
+      </div>
+      <div class="check-item">
+        <span class="check-box">&#10003;</span>
+        <span><strong>Demo Bots Cleaned:</strong> Remove or pause unused sample chatbots before client handover.</span>
+      </div>
+      <div class="check-item">
+        <span class="check-box">&#10003;</span>
+        <span><strong>Widget Smoke Tested:</strong> Send 1 matched question + 1 fallback lead test from live client site.</span>
+      </div>
+      <div class="check-item">
+        <span class="check-box">&#10003;</span>
+        <span><strong>DB Backups Scheduled:</strong> Daily automated MySQL dump configured in cPanel or VPS cron.</span>
+      </div>
+    </div>
+
+    <div class="section-title">3. Common Setup Issues &amp; Instant Solutions</div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 27%;">Symptom / Error</th>
+          <th style="width: 28%;">Root Cause</th>
+          <th>Exact Fix</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>500 Internal Server Error</strong> on Apache / XAMPP</td>
+          <td><code>mod_rewrite</code> disabled or unsupported directive in <code>.htaccess</code>.</td>
+          <td>Enable <code>mod_rewrite</code> and set <code>AllowOverride All</code> in Apache <code>httpd.conf</code>, then restart Apache.</td>
+        </tr>
+        <tr>
+          <td><strong>403 Origin Not Allowed</strong> on <code>/api/widget/config</code></td>
+          <td>Website hostname is missing from the chatbot's Allowed Domains list.</td>
+          <td>Open <em>Website Integration</em>, select the chatbot, add the exact domain (e.g., <code>example.com</code> or <code>www.example.com</code>), and ensure it is Active.</td>
+        </tr>
+        <tr>
+          <td><strong>SQLSTATE[HY000] [2002]</strong> Connection Refused</td>
+          <td>MySQL service stopped, wrong port (MAMP uses <code>8889</code>), or socket mismatch.</td>
+          <td>Start MySQL, set <code>DB_HOST=127.0.0.1</code> and verify <code>DB_PORT</code>, <code>DB_USERNAME</code>, and <code>DB_PASSWORD</code> in <code>.env</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>404 Not Found</strong> on routes like <code>/dashboard</code></td>
+          <td>Web server is not routing non-file requests to <code>public/index.php</code>.</td>
+          <td>Point Document Root to <code>/public</code> (recommended) or verify both <code>.htaccess</code> files / Nginx <code>try_files</code> block are active.</td>
+        </tr>
+        <tr>
+          <td><strong>Upload Failed</strong> in Appearance or Knowledge Base</td>
+          <td>Missing folder write permission or blocked file extension (SVG/PHP/PDF).</td>
+          <td>Run <code>chmod -R 775 storage public/uploads</code>. Use <code>PNG/JPG/WEBP</code> for avatars and plain <code>.txt</code> for Knowledge Base.</td>
+        </tr>
+        <tr>
+          <td><strong>Session Logs Out Immediately</strong></td>
+          <td><code>SESSION_SECURE=true</code> set while accessing over plain <code>http://</code>.</td>
+          <td>Use <code>SESSION_SECURE=false</code> on local HTTP, and switch back to <code>true</code> once HTTPS SSL is active.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="card-ok" style="margin-bottom: 0;">
+      <p><strong>Need Day-to-Day Operating Help?</strong> Refer to the companion document <strong>ChatForge-AI-User-Guidance.pdf</strong> for training tips, Playground diagnostics, branding customization, lead management, and weekly match-rate optimization.</p>
+    </div>
+
+    <div class="footer">
+      <span>ChatForge AI · Technical Installation &amp; Setup Guide</span>
+      <span>Page 4 of 4</span>
+    </div>
+  </section>
+
+</body>
+</html>
