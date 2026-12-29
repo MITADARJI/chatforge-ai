@@ -60,8 +60,25 @@ chatforge-ai/
    cp .env.example .env
    ```
    Update database credentials and app settings in `.env` (`.env` is gitignored).
-4. **Serve the `public/` directory**
-   - Configure Apache/Nginx with document root set to `public/` (rewrite rules included in `public/.htaccess`), or open `setup/setup.html` for full guided setup.
+4. **Run the local server**
+   ```bash
+   php -S 127.0.0.1:8080 -t public
+   ```
+   *(Alternatively, configure Apache/Nginx with document root set to `public/` using `public/.htaccess`, or open `setup/setup.html` for full guided setup.)*
+
+   Open in your browser:
+   - **Application URL:** http://127.0.0.1:8080
+   - **Admin Login:** http://127.0.0.1:8080/login
+
+## Default Administrator Credentials *(Demo Only)*
+
+| Field | Default Value |
+| :--- | :--- |
+| Email | `admin@local.com` |
+| Password | `Admin@12345!` |
+| Role | Super Administrator |
+
+> **Note:** These default seeded credentials are for local demo/development purposes only. Change the password before deploying to a live server.
 
 ## Author
 
