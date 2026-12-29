@@ -75,7 +75,7 @@ chatforge-ai/
 | Field | Default Value |
 | :--- | :--- |
 | Email | `admin@local.com` |
-| Password | `Admin@12345!` |
+| Password | `Admin@12345` |
 | Role | Super Administrator |
 
 > **Note:** These default seeded credentials are for local demo/development purposes only. Change the password before deploying to a live server.
